@@ -28,10 +28,10 @@ host = ["hidden-moves>=0.1,<0.2", "hidden-moves-mcp>=0.1,<0.2"]
 backpack = "backpack_store.integration:provide_moves"
 
 [project.urls]
-Homepage = "https://github.com/wispsy/backpack_store"
-Repository = "https://github.com/wispsy/backpack_store"
-Issues = "https://github.com/wispsy/backpack_store/issues"
-Documentation = "https://github.com/wispsy/backpack_store#readme"
+Homepage = "https://github.com/wispsy/backpack-store"
+Repository = "https://github.com/wispsy/backpack-store"
+Issues = "https://github.com/wispsy/backpack-store/issues"
+Documentation = "https://github.com/wispsy/backpack-store#readme"
 
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
