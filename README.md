@@ -16,7 +16,7 @@ Records recover their Python types after closing and reopening the database.
 
 The public `Backpack` class, `BackpackError`, `backpack` discovery entry point
 and `backpack.records.*` capability names keep their existing spellings for
-compatibility. The repository is now [wispsy/backpack_store](https://github.com/wispsy/backpack_store).
+compatibility. The repository is now [wispsy/backpack-store](https://github.com/wispsy/backpack-store).
 GitHub redirects the previous repository URL; existing release tags, package
 files and source history keep their identities. The distribution and import
 names remain the same. [Wispsy Releases](https://github.com/orgs/wispsy/projects/31)
