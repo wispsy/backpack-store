@@ -27,6 +27,7 @@ from .records import JSONObject, JSONValue, Provenance, RawRecord, Record
 from .store import Backpack, ExportResult, FindPage, WriteResult
 from .relational import ApplicationModel, ApplicationRow, ApplicationStore, ForeignKey, Index
 from .async_store import AsyncApplicationStore, DispatchedCancellation, OperationReceipt
+from .async_sqlite import AsyncSQLite
 from .queries import ApplicationPage, Filter, Order, TextSearch
 from .migrations import MigrationHistory, MigrationResult, MigrationStep, migrate_sqlite
 from .snapshots import SnapshotReceipt, snapshot_sqlite, verify_snapshot
@@ -51,6 +52,7 @@ __all__ = [
     "snapshot_sqlite",
     "verify_snapshot",
     "AsyncApplicationStore",
+    "AsyncSQLite",
     "DispatchedCancellation",
     "OperationReceipt",
     "ConstraintError",

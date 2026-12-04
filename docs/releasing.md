@@ -1,5 +1,10 @@
 # Publishing Backpack Store
 
+The 0.3.0 release adds `AsyncSQLite` for applications with existing SQLite
+tables. It owns the connection on a worker thread and leaves the application
+schema and migration history in place. Exercise the existing-database and
+transaction tests, including rollback and foreign-key restoration.
+
 The 0.2.0 release contains the qualified SQLite application profile. PostgreSQL
 work remains deferred; it is not a requirement for the Pretty Notebook framework
 migration. The base runtime remains dependency-free on Python 3.11+.

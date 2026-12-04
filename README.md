@@ -1,8 +1,9 @@
 # Backpack Store
 
-Version 0.2.0 adds relational models alongside typed JSON records.
-See the [application storage guide](docs/application-storage.md) for explicit
-schema registration, checked CRUD and the optional Enforce Type profile.
+Backpack Store supports typed JSON records, explicit relational models, and
+async access to existing SQLite databases. See the
+[application storage guide](docs/application-storage.md) for schema
+registration, checked CRUD and the optional Enforce Type profile.
 
 Backpack Store is an experimental programmable local store for typed records. The
 SQLite API stores finite JSON with explicit codecs, local identity and provenance.
@@ -279,3 +280,22 @@ The current release tag is `v0.2.0`. PostgreSQL is deferred to a future version.
 
 Registered queries support [bounded literal text search](docs/text-search.md)
 over explicitly registered text fields.
+## Existing SQLite databases
+
+Use `AsyncSQLite` when your application already owns its table definitions.
+It opens SQLite without creating Backpack tables and executes parameterized
+statements on its connection-owning worker thread.
+
+```python
+from backpack_store import AsyncSQLite
+
+async def read_inbox(path):
+    async with await AsyncSQLite.open(path) as database:
+        return await database.fetch_all("SELECT id, payload FROM inbox ORDER BY id")
+```
+
+Use `async with database.transaction() as transaction` for related writes.
+Use the transaction handle for every statement in that block. An exception
+rolls back the block. Cancellation waits for any accepted statement to finish
+before releasing the connection. A cancelled autocommit write or commit can
+have completed, so reconcile the result against the database before retrying.

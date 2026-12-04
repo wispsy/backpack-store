@@ -305,6 +305,21 @@ class ApplicationModel(Generic[T]):
         return find(self, filters=filters, order=order, limit=limit, cursor=cursor, search=search, max_work=max_work)
 
 
+def _configure_journal(connection, journal_mode, timeout):
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            mode = connection.execute("PRAGMA journal_mode=" + journal_mode.upper()).fetchone()[0]
+            break
+        except sqlite3.OperationalError as error:
+            if error.sqlite_errorcode & 0xff not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or time.monotonic() >= deadline:
+                raise
+            time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+    if mode != journal_mode and mode != "memory":
+        raise StorageError("SQLite could not select the requested application journal profile")
+    connection.execute("PRAGMA synchronous=FULL")
+
+
 class ApplicationStore:
     """Explicit model registry and transactional schema, owned by one thread."""
 
@@ -325,18 +340,7 @@ class ApplicationStore:
         records = Backpack.open(path, timeout=timeout)
         try:
             connection = records._live_connection()
-            deadline = time.monotonic() + timeout
-            while True:
-                try:
-                    mode = connection.execute("PRAGMA journal_mode=" + journal_mode.upper()).fetchone()[0]
-                    break
-                except sqlite3.OperationalError as error:
-                    if error.sqlite_errorcode & 0xff not in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED) or time.monotonic() >= deadline:
-                        raise
-                    time.sleep(min(0.01, max(0, deadline - time.monotonic())))
-            if mode != journal_mode and mode != "memory":
-                raise StorageError("SQLite could not select the requested application journal profile")
-            connection.execute("PRAGMA synchronous=FULL")
+            _configure_journal(connection, journal_mode, timeout)
             return cls(records)
         except BaseException as error:
             records.close()
