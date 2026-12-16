@@ -34,8 +34,8 @@ Issues = "https://github.com/wispsy/backpack-store/issues"
 Documentation = "https://github.com/wispsy/backpack-store#readme"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.2.0"]
+build-backend = "evok_build.backend"
 
-[tool.uv.build-backend]
+[tool.evok-build]
 module-name = "backpack_store"
