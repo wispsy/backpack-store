@@ -34,10 +34,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Build wheel from source distribution
+      - name: Build wheel and source distribution
         run: |
           python -m pip install uv
-          uv build --out-dir dist
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+          ev build --backend declared --dist dist .
       - name: Inspect and install the wheel
         run: |
           python -c "import pathlib, subprocess, sys; wheels = list(pathlib.Path('dist').glob('*.whl')); assert len(wheels) == 1; subprocess.run([sys.executable, '-m', 'pip', 'install', str(wheels[0])], check=True)"
@@ -83,7 +84,8 @@ jobs:
       - name: Build and install the optional published validation profile
         run: |
           python -m pip install uv
-          uv build --out-dir dist
+          python -m pip install --require-hashes --only-binary=:all: -r .ci/bootstrap.txt
+          ev build --backend declared --dist dist .
           python -c "import pathlib, subprocess, sys; wheel = next(pathlib.Path('dist').glob('*.whl')); subprocess.run([sys.executable, '-m', 'pip', 'install', str(wheel) + '[enforce-type]', 'enforce-type==0.2.0'], check=True)"
       - name: Verify the optional codec and base behavior
         run: |
