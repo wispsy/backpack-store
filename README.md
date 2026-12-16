@@ -1,4 +1,13 @@
-# Backpack Store
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/backpack-store/main/docs/assets/backpack-store-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>backpack-store</h1>
+      <a href="https://pypi.org/project/backpack-store/"><img src="https://img.shields.io/pypi/v/backpack-store" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/backpack-store/"><img src="https://img.shields.io/pypi/pyversions/backpack-store" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
 Backpack Store supports typed JSON records, explicit relational models, and
 async access to existing SQLite databases. See the
@@ -23,16 +32,16 @@ files and source history keep their identities. The distribution and import
 names remain the same. [Wispsy Releases](https://github.com/orgs/wispsy/projects/31)
 tracks published artifacts separately from current main development.
 
-## Installation
+## Quickstart
 
 ```sh
-python -m pip install backpack-store==0.2.0
+python -m pip install backpack-store==0.3.0
 ```
 
 Optional extras are `backpack-store[pydantic]`, `backpack-store[moves]` and
 `backpack-store[host]`. The `backpack_store` import stays the same for every extra.
 
-## Explicit typed records
+### Explicit typed records
 
 For new application models on Python 3.14+, the optional
 [Enforce Type codec](#optional-enforce-type-codec) is the preferred validation
@@ -264,7 +273,7 @@ optional provider continues to use its concrete JSON views. Run
 ## Development
 
 ```sh
-uv build
+uvx --from "evok==0.8.0" ev build --backend declared
 python -m pip install dist/backpack_store-0.2.0-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
