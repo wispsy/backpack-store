@@ -3,15 +3,16 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/backpack-store/main/docs/assets/backpack-store-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>backpack-store</h1>
-      <a href="https://pypi.org/project/backpack-store/"><img src="https://img.shields.io/pypi/v/backpack-store" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/backpack-store/"><img src="https://img.shields.io/pypi/pyversions/backpack-store" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/backpack-store/actions/workflows/tests.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/backpack-store/"><img src="https://img.shields.io/pypi/v/backpack-store" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="python | 3.11+" /></a>
     </td>
   </tr>
 </table>
 
 Backpack Store supports typed JSON records, explicit relational models, and
 async access to existing SQLite databases. See the
-[application storage guide](docs/application-storage.md) for schema
+[application storage guide](https://github.com/wispsy/backpack-store/blob/main/docs/application-storage.md) for schema
 registration, checked CRUD and the optional Enforce Type profile.
 
 Backpack Store is an experimental programmable local store for typed records. The
@@ -34,8 +35,11 @@ tracks published artifacts separately from current main development.
 
 ## Quickstart
 
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add backpack-store` followed by `ev install`.
+
 ```sh
-python -m pip install backpack-store==0.3.0
+python -m pip install backpack-store==0.3.1
 ```
 
 Optional extras are `backpack-store[pydantic]`, `backpack-store[moves]` and
@@ -113,11 +117,11 @@ existing values or payload versions are migrated automatically.
 
 ## Durable local storage
 
-The [relational SQLite application contract](docs/relational-contract-v1.md)
+The [relational SQLite application contract](https://github.com/wispsy/backpack-store/blob/main/docs/relational-contract-v1.md)
 is implemented through `ApplicationStore`: explicit scalar models and keys,
 checked transactions, typed queries, owned async work and verified upgrades.
-See the [application guide](docs/application-storage.md) and
-[qualified one-host profile](docs/sqlite-application-profile.md).
+See the [application guide](https://github.com/wispsy/backpack-store/blob/main/docs/application-storage.md) and
+[qualified one-host profile](https://github.com/wispsy/backpack-store/blob/main/docs/sqlite-application-profile.md).
 
 ```python
 from backpack_store import Backpack
@@ -287,7 +291,7 @@ tags run `.github/workflows/release.yaml`, verify the installed wheel and source
 distribution, and upload through PyPI trusted publishing in environment `pypi`.
 The current release tag is `v0.2.0`. PostgreSQL is deferred to a future version.
 
-Registered queries support [bounded literal text search](docs/text-search.md)
+Registered queries support [bounded literal text search](https://github.com/wispsy/backpack-store/blob/main/docs/text-search.md)
 over explicitly registered text fields.
 ## Existing SQLite databases
 
